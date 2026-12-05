@@ -69,6 +69,17 @@ def main():
     with open(out_path, "wb") as f:
         f.write(data)
 
+    # Baca kembali hasil tulis dan pastikan byte-nya identik dengan sumber,
+    # jadi run yang gagal menulis (disk penuh, path salah) ketahuan di sini,
+    # bukan baru ketahuan saat gate memeriksa /output/entry.png.
+    with open(out_path, "rb") as f:
+        written = f.read()
+    if written != data:
+        raise ValueError(
+            "hasil tulis %s tidak identik dengan entry.png (%d byte vs %d byte)"
+            % (out_path, len(written), len(data))
+        )
+
     print("OK: %s (%d byte, %dx%d)" % (out_path, len(data), width, height))
 
 
